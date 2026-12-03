@@ -578,7 +578,7 @@ Optimizer & Adam \\
 \end{tabular}
 \end{table}
 
-Cross-validation was performed with a five-fold strategy on 80\% of the total data, with 20\% held out for testing. A cross-validation log loss of approximately 0.3986 and held-out test log loss of approximately 0.4014 were obtained for the baseline ANN (Table~\ref{tab:ann-baseline-performance}). In a prevalence only model, the same probability distribution is assigned to every observation based on the observed frequency in the training data ($\approx$ 79\% DoNothing, 21\% NeedsAction). The prevalence only log loss of 0.5237 is used as a baseline for comparison against the 0.4014 for the baseline ANN. The relative reduction is approximately 23.4\%. At the 0.50 cutoff, approximately 40\% of all observed NeedsAction cases were identified by the baseline ANN.
+Cross-validation was performed with a five-fold strategy on 80\% of the total data, with 20\% held out for testing. A cross-validation log loss of approximately 0.3986 and held-out test log loss of approximately 0.401 were obtained for the baseline ANN (Table~\ref{tab:ann-baseline-performance}). In a prevalence only model, the same probability distribution is assigned to every observation based on the observed frequency in the training data ($\approx$ 79\% DoNothing, 21\% NeedsAction). The prevalence only log loss of 0.524 is used as a baseline for comparison against the 0.401 for the baseline ANN. The relative reduction is approximately 23.4\%. At the 0.50 cutoff, approximately 40\% of all observed NeedsAction cases were identified by the baseline ANN.
 
 \begin{table}[htbp]
 \centering
@@ -588,13 +588,13 @@ Cross-validation was performed with a five-fold strategy on 80\% of the total da
 \hline
 \textbf{Metric} & \textbf{Value} \\
 \hline
-Cross-validated log loss & 0.398558 \\
-Held out test log loss & 0.401356 \\
-Prevalence only baseline test log loss & 0.523673 \\
+Cross-validated log loss & 0.399 \\
+Held out test log loss & 0.401 \\
+Prevalence only baseline test log loss & 0.524 \\
 Relative reduction in test log loss & 23.4\% \\
-Precision at 0.50 cutoff & 0.713376 \\
-Recall at 0.50 cutoff & 0.401434 \\
-Accuracy at 0.50 cutoff & 0.834762 \\
+Precision at 0.50 cutoff & 0.713 \\
+Recall at 0.50 cutoff & 0.401 \\
+Accuracy at 0.50 cutoff & 0.835 \\
 \hline
 \end{tabular}
 \end{table}
@@ -611,10 +611,10 @@ With hyperparameters tuned, the final stage of experimentation was variable feat
 \hline
 \textbf{Experiment} & \textbf{Configurations} & \textbf{Selected setting} & \textbf{Best CV log loss} \\
 \hline
-Network architecture & 40 architectures & One 112 node layer & 0.384918 \\
-Learning rate & 9 values & 0.001 & 0.384918 \\
-Regularization & 12 $\lambda$ values & $\lambda = 0.01$ & 0.383320 \\
-Feature selection & 100 combinations & 12 features & 0.377854 \\
+Network architecture & 40 architectures & One 112 node layer & 0.385 \\
+Learning rate & 9 values & 0.001 & 0.385 \\
+Regularization & 12 $\lambda$ values & $\lambda = 0.01$ & 0.383 \\
+Feature selection & 100 combinations & 12 features & 0.378 \\
 Epochs & 12 values & 150 & No Improvement \\
 Batch size & 12 values & 32 & No Improvement \\
 Optimizer & 10 models & Adam & No Improvement \\
@@ -645,7 +645,7 @@ Cross-validation & Five-fold stratified cross-validation \\
 \end{tabular}
 \end{table}
 
-Held-out test log loss was reduced from 0.4014 to 0.3885, and the relative reduction from the prevalence-only baseline was increased from 23.4\% to 25.8\% (Table~\ref{tab:ann-performance}). At the 0.50 cutoff, precision was increased from 0.713376 to 0.726644, while recall was reduced from 0.401434 to 0.376344 and accuracy from 0.834762 to 0.833593. A smaller proportion of actual NeedsAction cases was therefore identified despite the lower log loss.
+Held-out test log loss was reduced from 0.401 to 0.389, and the relative reduction from the prevalence-only baseline was increased from 23.4\% to 25.8\% (Table~\ref{tab:ann-performance}). At the 0.50 cutoff, precision was increased from 0.713 to 0.727, while recall was reduced from 0.401 to 0.376 and accuracy from 0.835 to 0.834. A smaller proportion of actual NeedsAction cases was therefore identified despite the lower log loss.
 
 \begin{table}[htbp]
 \centering
@@ -655,13 +655,13 @@ Held-out test log loss was reduced from 0.4014 to 0.3885, and the relative reduc
 \hline
 \textbf{Metric} & \textbf{Value} \\
 \hline
-Cross-validated log loss & 0.377854 \\
-Held-out test log loss & 0.388509 \\
-Prevalence-only baseline test log loss & 0.523673 \\
+Cross-validated log loss & 0.378 \\
+Held-out test log loss & 0.389 \\
+Prevalence-only baseline test log loss & 0.524 \\
 Relative reduction in test log loss & 25.8\% \\
-Precision at 0.50 cutoff & 0.726644 \\
-Recall at 0.50 cutoff & 0.376344 \\
-Accuracy at 0.50 cutoff & 0.833593 \\
+Precision at 0.50 cutoff & 0.727 \\
+Recall at 0.50 cutoff & 0.376 \\
+Accuracy at 0.50 cutoff & 0.834 \\
 \hline
 \end{tabular}
 \end{table}
@@ -707,9 +707,9 @@ The ANN model had the best performance as measured by log-loss, although the thr
         \toprule
         Model & Test Log Loss & Accuracy (\%) & Precision (\%) & Recall (\%) \\
         \midrule
-        Logistic Regression & 0.438335 & 81.10 & 24.87 & 68.14 \\
-        Decision Tree       & 0.413995 & 82.62 & 69.05 & 36.38 \\
-        ANN                 & 0.388509 & 83.36 & 72.66 & 37.63 \\
+        Logistic Regression & 0.438 & 81.10 & 24.87 & 68.14 \\
+        Decision Tree       & 0.414 & 82.62 & 69.05 & 36.38 \\
+        ANN                 & 0.389 & 83.36 & 72.66 & 37.63 \\
         \bottomrule
     \end{tabular}
 
